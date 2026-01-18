@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmailJS Test</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #0284c7;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        button:hover {
+            background: #0369a1;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        .success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #10b981;
+        }
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #ef4444;
+        }
+        .info {
+            background: #e0f2fe;
+            color: #075985;
+            border: 1px solid #0284c7;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        pre {
+            background: #f3f4f6;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>EmailJS Configuration Test</h1>
+        
+        <div class="info">
+            <strong>Current Configuration:</strong><br>
+            Service ID: service_uas1py7<br>
+            Template ID: template_fak4put<br>
+            Public Key: -RwY1OSxVMvsIhRUl<br>
+            Test Email: peterkinyua839@gmail.com
+        </div>
+
+        <p>Click the button below to test sending an OTP email:</p>
+        
+        <button onclick="testEmail()">Send Test OTP</button>
+        
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        async function testEmail() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result info';
+            resultDiv.innerHTML = 'Sending test email...';
+
+            // EmailJS Configuration
+            const serviceID = 'service_uas1py7';
+            const templateID = 'template_fak4put';
+            const publicKey = '-RwY1OSxVMvsIhRUl';
+            
+            // Generate test OTP
+            const testOTP = Math.floor(100000 + Math.random() * 900000).toString();
+            
+            const templateParams = {
+                to_email: 'peterkinyua839@gmail.com',
+                to_name: 'admin',
+                otp_code: testOTP,
+                expiry_time: '5 minutes',
+                subject: 'Your Ngao Yetu Sacco Admin OTP Code'
+            };
+
+            try {
+                console.log('EmailJS loaded:', typeof emailjs !== 'undefined');
+                console.log('Sending with params:', templateParams);
+                
+                if (typeof emailjs === 'undefined') {
+                    throw new Error('EmailJS SDK not loaded. Check internet connection.');
+                }
+
+                // Initialize EmailJS with public key
+                emailjs.init(publicKey);
+                
+                // Send email
+                const response = await emailjs.send(serviceID, templateID, templateParams);
+                
+                console.log('Success response:', response);
+                
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `
+                    <strong>✓ Email sent successfully!</strong><br><br>
+                    Test OTP: <strong>${testOTP}</strong><br>
+                    Sent to: peterkinyua839@gmail.com<br>
+                    Response: ${response.text}<br>
+                    Status: ${response.status}<br><br>
+                    <em>Check your email inbox (and spam folder)</em>
+                `;
+            } catch (error) {
+                console.error('Error details:', error);
+                
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `
+                    <strong>✗ Failed to send email</strong><br><br>
+                    <strong>Error:</strong> ${error.text || error.message}<br>
+                    <strong>Status:</strong> ${error.status || 'N/A'}<br><br>
+                    <strong>Possible issues:</strong><br>
+                    1. Check EmailJS dashboard at <a href="https://dashboard.emailjs.com" target="_blank">dashboard.emailjs.com</a><br>
+                    2. Verify Service ID is correct<br>
+                    3. Verify Template ID is correct<br>
+                    4. Verify Public Key is correct<br>
+                    5. Check template variables match: to_email, to_name, otp_code, expiry_time<br>
+                    6. Check if service is connected in EmailJS dashboard<br>
+                    7. Check email service limits (200/month on free tier)<br><br>
+                    <strong>Console:</strong><br>
+                    <pre>${JSON.stringify(error, null, 2)}</pre>
+                `;
+            }
+        }
+
+        // Log when page loads
+        window.addEventListener('load', () => {
+            console.log('EmailJS loaded:', typeof emailjs !== 'undefined');
+            if (typeof emailjs !== 'undefined') {
+                console.log('EmailJS version:', emailjs.version || 'Unknown');
+            }
+        });
+    </script>
+</body>
+</html>

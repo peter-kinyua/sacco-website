@@ -1,0 +1,220 @@
+/* Enhanced Header/Navbar Styles - Force Override */
+
+.navbar {
+    background: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    padding: 0 !important;
+    transition: all 0.3s ease !important;
+    border-bottom: 3px solid transparent !important;
+    border-image: linear-gradient(90deg, #0284c7 0%, #f97316 50%, #0284c7 100%) 1 !important;
+}
+
+.navbar .container {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 18px 20px !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+}
+
+.logo {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    text-decoration: none !important;
+}
+
+.logo-img {
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 12px !important;
+    object-fit: contain !important;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2) !important;
+}
+
+.logo i {
+    width: 48px !important;
+    height: 48px !important;
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+    border-radius: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: white !important;
+    font-size: 1.3rem !important;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3) !important;
+}
+
+.logo span {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+.nav-links {
+    display: flex !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.nav-links li {
+    margin: 0 !important;
+}
+
+.nav-links a {
+    color: #334155 !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    font-size: 0.95rem !important;
+    padding: 10px 16px !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+    position: relative !important;
+    display: block !important;
+}
+
+.nav-links a:hover {
+    color: #0284c7 !important;
+    background: #f0f9ff !important;
+}
+
+.nav-links a::after {
+    content: '' !important;
+    position: absolute !important;
+    bottom: 6px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 0 !important;
+    height: 2px !important;
+    background: #0284c7 !important;
+    transition: width 0.3s ease !important;
+}
+
+.nav-links a:hover::after {
+    width: 60% !important;
+}
+
+.btn-login {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+    color: white !important;
+    padding: 10px 24px !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25) !important;
+    margin-left: 8px !important;
+}
+
+.btn-login:hover {
+    background: linear-gradient(135deg, #0369a1 0%, #075985 100%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35) !important;
+}
+
+.btn-login::after {
+    display: none !important;
+}
+
+.hamburger {
+    display: none !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    cursor: pointer !important;
+    padding: 8px !important;
+    border-radius: 8px !important;
+    transition: background 0.3s ease !important;
+}
+
+.hamburger:hover {
+    background: #f0f9ff !important;
+}
+
+.hamburger span {
+    width: 28px !important;
+    height: 3px !important;
+    background: #0284c7 !important;
+    border-radius: 2px !important;
+    transition: all 0.3s ease !important;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(7px, 7px) !important;
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0 !important;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px) !important;
+}
+
+/* Scrolled navbar effect */
+.navbar.scrolled {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12) !important;
+}
+
+@media (max-width: 968px) {
+    .hamburger {
+        display: flex !important;
+    }
+    
+    .nav-links {
+        position: fixed !important;
+        top: 75px !important;
+        right: -100% !important;
+        width: 280px !important;
+        height: calc(100vh - 75px) !important;
+        background: white !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        padding: 30px 20px !important;
+        box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1) !important;
+        transition: right 0.4s ease !important;
+        gap: 0 !important;
+    }
+    
+    .nav-links.active {
+        right: 0 !important;
+    }
+    
+    .nav-links li {
+        width: 100% !important;
+        margin-bottom: 8px !important;
+    }
+    
+    .nav-links a {
+        width: 100% !important;
+        padding: 14px 18px !important;
+        font-size: 1rem !important;
+    }
+    
+    .btn-login {
+        width: 100% !important;
+        text-align: center !important;
+        margin-left: 0 !important;
+        margin-top: 12px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .logo {
+        font-size: 1.3rem !important;
+    }
+    
+    .logo i {
+        width: 42px !important;
+        height: 42px !important;
+        font-size: 1.1rem !important;
+    }
+}

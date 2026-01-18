@@ -1,0 +1,152 @@
+/* Enhanced Branches Section Styles - Force Override */
+
+.branches {
+    background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%) !important;
+    padding: 80px 0 !important;
+}
+
+.branches-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 40px !important;
+    margin-top: 50px !important;
+}
+
+.branch-card {
+    background: #ffffff !important;
+    border-radius: 20px !important;
+    padding: 40px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+    border: 2px solid #e2e8f0 !important;
+    transition: all 0.3s ease !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+}
+
+.branch-card:hover {
+    transform: translateY(-8px) !important;
+    box-shadow: 0 12px 40px rgba(2, 132, 199, 0.15) !important;
+    border-color: #0284c7 !important;
+}
+
+.branch-icon {
+    width: 80px !important;
+    height: 80px !important;
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-bottom: 25px !important;
+    box-shadow: 0 8px 24px rgba(2, 132, 199, 0.3) !important;
+}
+
+.branch-icon i {
+    color: white !important;
+    font-size: 2rem !important;
+}
+
+.branch-card h3 {
+    font-size: 1.8rem !important;
+    color: #0f172a !important;
+    margin-bottom: 30px !important;
+    font-weight: 700 !important;
+}
+
+.branch-details {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+    margin-bottom: 30px !important;
+}
+
+.branch-detail-item {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 15px !important;
+    text-align: left !important;
+    padding: 16px !important;
+    background: #f8fafc !important;
+    border-radius: 12px !important;
+    border: 1px solid #e2e8f0 !important;
+    transition: all 0.3s ease !important;
+}
+
+.branch-detail-item:hover {
+    background: #e0f2fe !important;
+    border-color: #0284c7 !important;
+}
+
+.branch-detail-item i {
+    color: #0284c7 !important;
+    font-size: 1.1rem !important;
+    width: 24px !important;
+    flex-shrink: 0 !important;
+    margin-top: 3px !important;
+}
+
+.branch-detail-item p {
+    color: #334155 !important;
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+    margin: 0 !important;
+    flex: 1 !important;
+}
+
+.btn-branch {
+    background: transparent !important;
+    color: #0284c7 !important;
+    border: 2px solid #0284c7 !important;
+    padding: 14px 32px !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    transition: all 0.3s ease !important;
+    text-decoration: none !important;
+    display: inline-block !important;
+}
+
+.btn-branch:hover {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+    color: white !important;
+    border-color: #0284c7 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.3) !important;
+}
+
+@media (max-width: 968px) {
+    .branches-grid {
+        grid-template-columns: 1fr !important;
+        gap: 30px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .branches {
+        padding: 60px 0 !important;
+    }
+    
+    .branch-card {
+        padding: 30px !important;
+    }
+    
+    .branch-icon {
+        width: 70px !important;
+        height: 70px !important;
+    }
+    
+    .branch-icon i {
+        font-size: 1.8rem !important;
+    }
+    
+    .branch-card h3 {
+        font-size: 1.5rem !important;
+    }
+    
+    .branch-detail-item {
+        padding: 14px !important;
+    }
+}

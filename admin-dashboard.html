@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Ngao Yetu Sacco</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <img src="https://ui-avatars.com/api/?name=NY&background=0284c7&color=fff&size=64&bold=true&font-size=0.5" alt="NY Logo">
+                <h2>Admin Panel</h2>
+            </div>
+            
+            <nav class="admin-nav">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-dashboard"></i>
+                    Dashboard
+                </a>
+                <a href="#team" class="nav-link" data-section="team">
+                    <i class="fas fa-users"></i>
+                    Team Management
+                </a>
+                <a href="#services" class="nav-link" data-section="services">
+                    <i class="fas fa-concierge-bell"></i>
+                    Services
+                </a>
+                <a href="#downloads" class="nav-link" data-section="downloads">
+                    <i class="fas fa-download"></i>
+                    Forms & Downloads
+                </a>
+                <a href="#branches" class="nav-link" data-section="branches">
+                    <i class="fas fa-building"></i>
+                    Branches
+                </a>
+                <a href="#news" class="nav-link" data-section="news">
+                    <i class="fas fa-newspaper"></i>
+                    News & Updates
+                </a>
+                <a href="#testimonials" class="nav-link" data-section="testimonials">
+                    <i class="fas fa-comments"></i>
+                    Testimonials
+                </a>
+                <a href="#faq" class="nav-link" data-section="faq">
+                    <i class="fas fa-question-circle"></i>
+                    FAQ
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1 id="sectionTitle">Dashboard</h1>
+                <div class="admin-user">
+                    <i class="fas fa-user-shield"></i>
+                    <span id="adminUsername">Administrator</span>
+                </div>
+            </header>
+            
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="admin-section active">
+                <div class="dashboard-cards">
+                    <div class="dash-card">
+                        <i class="fas fa-users"></i>
+                        <div class="dash-info">
+                            <h3 id="teamCount">0</h3>
+                            <p>Team Members</p>
+                        </div>
+                    </div>
+                    <div class="dash-card">
+                        <i class="fas fa-download"></i>
+                        <div class="dash-info">
+                            <h3 id="downloadCount">0</h3>
+                            <p>Forms Available</p>
+                        </div>
+                    </div>
+                    <div class="dash-card">
+                        <i class="fas fa-building"></i>
+                        <div class="dash-info">
+                            <h3 id="branchCount">0</h3>
+                            <p>Branches</p>
+                        </div>
+                    </div>
+                    <div class="dash-card">
+                        <i class="fas fa-newspaper"></i>
+                        <div class="dash-info">
+                            <h3 id="newsCount">0</h3>
+                            <p>News Articles</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="welcome-message">
+                    <h2>Welcome to Ngao Yetu Sacco Admin Panel</h2>
+                    <p>Use the sidebar to navigate and manage website content. All changes will be reflected on the main website immediately.</p>
+                </div>
+            </section>
+            
+            <!-- Team Management Section -->
+            <section id="team-section" class="admin-section">
+                <div class="section-controls">
+                    <button class="btn-primary" id="addTeamBtn">
+                        <i class="fas fa-plus"></i>
+                        Add Team Member
+                    </button>
+                </div>
+                
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="board">Board Members</button>
+                    <button class="tab-btn" data-tab="staff">Staff</button>
+                </div>
+                
+                <div id="board-tab" class="tab-content active">
+                    <div class="data-table">
+                        <table id="boardTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Position</th>
+                                    <th>Image URL</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="boardTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div id="staff-tab" class="tab-content">
+                    <div class="data-table">
+                        <table id="staffTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Position</th>
+                                    <th>Image URL</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="staffTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Services Section -->
+            <section id="services-section" class="admin-section">
+                <div class="section-controls">
+                    <button class="btn btn-primary" id="addServiceBtn">
+                        <i class="fas fa-plus"></i> Add Service
+                    </button>
+                </div>
+                
+                <div class="data-table">
+                    <table id="servicesTable">
+                        <thead>
+                            <tr>
+                                <th>Icon</th>
+                                <th>Title</th>
+                                <th>Description</th>
+                                <th>Features</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="servicesTableBody"></tbody>
+                    </table>
+                </div>
+                
+                <!-- Add/Edit Service Modal -->
+                <div id="serviceModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h2 id="serviceModalTitle">Add Service</h2>
+                        <form id="serviceForm">
+                            <div class="form-group">
+                                <label for="serviceIcon">Icon Class (Font Awesome)</label>
+                                <input type="text" id="serviceIcon" placeholder="fas fa-piggy-bank" required>
+                                <small>Use Font Awesome icon classes (e.g., fas fa-piggy-bank, fas fa-file-invoice-dollar)</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="serviceTitle">Title</label>
+                                <input type="text" id="serviceTitle" placeholder="Service Name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="serviceDescription">Description</label>
+                                <textarea id="serviceDescription" rows="3" placeholder="Brief description of the service" required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="serviceFeatures">Features (one per line)</label>
+                                <textarea id="serviceFeatures" rows="5" placeholder="Feature 1&#10;Feature 2&#10;Feature 3" required></textarea>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Save Service
+                                </button>
+                                <button type="button" class="btn btn-secondary cancel-btn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Downloads Section -->
+            <section id="downloads-section" class="admin-section">
+                <div class="section-controls">
+                    <button class="btn-primary" id="addDownloadBtn">
+                        <i class="fas fa-plus"></i>
+                        Add Form
+                    </button>
+                </div>
+                
+                <div class="data-table">
+                    <table id="downloadsTable">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Icon</th>
+                                <th>File URL</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="downloadsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- Branches Section -->
+            <section id="branches-section" class="admin-section">
+                <div class="section-controls">
+                    <button class="btn-primary" id="addBranchBtn">
+                        <i class="fas fa-plus"></i>
+                        Add Branch
+                    </button>
+                </div>
+                
+                <div class="data-table">
+                    <table id="branchesTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Address</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="branchesTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- News Section -->
+            <section id="news-section" class="admin-section">
+                <div class="section-controls">
+                    <button class="btn-primary" id="addNewsBtn">
+                        <i class="fas fa-plus"></i>
+                        Add News Article
+                    </button>
+                </div>
+                
+                <div class="data-table">
+                    <table id="newsTable">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Date</th>
+                                <th>Excerpt</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="newsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- Testimonials Section -->
+            <section id="testimonials-section" class="admin-section">
+                <div class="section-controls">
+                    <button class="btn-primary" id="addTestimonialBtn">
+                        <i class="fas fa-plus"></i>
+                        Add Testimonial
+                    </button>
+                </div>
+                
+                <div class="data-table">
+                    <table id="testimonialsTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Role</th>
+                                <th>Content</th>
+                                <th>Rating</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="testimonialsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- FAQ Section -->
+            <section id="faq-section" class="admin-section">
+                <div class="section-controls">
+                    <button class="btn-primary" id="addFaqBtn">
+                        <i class="fas fa-plus"></i>
+                        Add FAQ
+                    </button>
+                </div>
+                
+                <div class="data-table">
+                    <table id="faqTable">
+                        <thead>
+                            <tr>
+                                <th>Question</th>
+                                <th>Answer</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="faqTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Modal for Add/Edit -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Item</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic form will be inserted here -->
+            </div>
+        </div>
+    </div>
+    
+    <script src="security.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
